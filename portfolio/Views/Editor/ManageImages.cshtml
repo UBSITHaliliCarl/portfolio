@@ -1,0 +1,63 @@
+﻿@model List<ProjectImage>
+@{
+    var project = ViewBag.Project as Project;
+    ViewData["Title"] = $"Images — {project?.ProjectTitle}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Images: @project?.ProjectTitle</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Editor</a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div asp-validation-summary="All" class="alert alert-danger"></div>
+
+<form asp-action="AddImage" method="post" class="card card-body shadow-sm mb-4">
+    <input type="hidden" name="ProjectId" value="@project?.ProjectId" />
+    <div class="row g-2">
+        <div class="col-md-6">
+            <label class="form-label">Image URL</label>
+            <input type="text" name="ImageUrl" class="form-control" placeholder="https://..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Caption (optional)</label>
+            <input type="text" name="Caption" class="form-control" />
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-success w-100">Add Image</button>
+        </div>
+    </div>
+</form>
+
+<table class="table bg-white shadow-sm align-middle">
+    <thead>
+        <tr>
+            <th>Preview</th>
+            <th>URL</th>
+            <th>Caption</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var img in Model)
+        {
+            <tr>
+                <td><img src="@img.ImageUrl" style="width:90px; height:55px; object-fit:cover;" alt="" /></td>
+                <td class="text-break">@img.ImageUrl</td>
+                <td>@(img.Caption ?? "—")</td>
+                <td class="text-end">
+                    <a asp-action="EditImage" asp-route-id="@img.ImageId" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <form asp-action="DeleteImage" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@img.ImageId" />
+                        <input type="hidden" name="projectId" value="@img.ProjectId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+﻿@model ProjectImage
+@{
+    ViewData["Title"] = "Edit Image";
+}
+
+<h1 class="h3 fw-bold mb-3">Edit Project Image</h1>
+<form asp-action="EditImage" method="post" class="card card-body shadow-sm" style="max-width:40rem">
+    <input type="hidden" asp-for="ImageId" />
+    <input type="hidden" asp-for="ProjectId" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Caption" class="form-label"></label>
+        <input asp-for="Caption" class="form-control" />
+        <span asp-validation-for="Caption" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Image</button>
+        <a asp-action="ManageImages" asp-route-projectId="@Model.ProjectId" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

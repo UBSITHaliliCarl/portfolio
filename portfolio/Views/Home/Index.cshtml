@@ -1,8 +1,63 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<Project>
+@{
+    ViewData["Title"] = "Viewer Showcase";
+    var courses = ViewBag.Courses as List<Course> ?? new List<Course>();
+    long? selectedCourseId = ViewBag.SelectedCourseId as long?;
+    string searchQuery = ViewBag.SearchQuery as string ?? "";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm border">
+    <h1 class="h2 fw-bold mb-1">Courses &amp; Projects Showcase</h1>
+    <p class="text-muted mb-3">Explore completed coursework, projects, image galleries, and video walkthroughs.</p>
+
+    <form method="get" asp-action="Index" class="row g-2">
+        <div class="col-md-5">
+            <select name="courseId" class="form-select">
+                <option value="">All Courses (@courses.Count)</option>
+                @foreach (var c in courses)
+                {
+                    if (selectedCourseId == c.CourseId)
+                    {
+                        <option value="@c.CourseId" selected>@c.CourseCode — @c.CourseTitle</option>
+                    }
+                    else
+                    {
+                        <option value="@c.CourseId">@c.CourseCode — @c.CourseTitle</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-5">
+            <input type="text" name="q" value="@searchQuery" class="form-control" placeholder="Search title, summary, or course..." />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-dark">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm border-0">
+                @if (p.Images.Count > 0)
+                {
+                    <img src="@p.Images[0].ImageUrl" class="card-img-top" style="height:210px; object-fit:cover;" alt="@p.ProjectTitle" />
+                }
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2">
+                        <span class="badge text-bg-primary">@p.CourseCode</span>
+                        <span class="text-muted small ms-1">@p.CourseTitle</span>
+                    </div>
+                    <h2 class="h5 card-title fw-bold">@p.ProjectTitle</h2>
+                    <p class="card-text text-secondary flex-grow-1">@p.Summary</p>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="small text-muted">@p.Images.Count image(s)</span>
+                        <a asp-action="Project" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-dark">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 </div>

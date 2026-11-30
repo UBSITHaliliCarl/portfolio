@@ -1,47 +1,69 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var isEditor = string.Equals(currentController, "Editor", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - portfolio</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - Portfolio</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/portfolio.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="bg-light text-dark d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">portfolio</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom shadow-sm mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">Carl's Portfolio</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @(!isEditor ? "active fw-semibold" : "")" asp-controller="Home" asp-action="Index">Viewer Showcase</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+                        @if (isEditor)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link active fw-semibold" asp-controller="Editor" asp-action="Index">Editor Dashboard</a>
+                            </li>
+                        }
                     </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge @(isEditor ? "text-bg-warning" : "text-bg-info")">
+                            @(isEditor ? "Editor" : "Viewer")
+                        </span>
+                        <a class="btn btn-sm @(!isEditor ? "btn-light text-dark fw-semibold" : "btn-outline-light")"
+                           asp-controller="Home" asp-action="Index">Viewer Mode</a>
+                        <a class="btn btn-sm @(isEditor ? "btn-warning text-dark fw-semibold" : "btn-outline-warning")"
+                           asp-controller="Editor" asp-action="Index">Editor Mode</a>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sign Out</button>
+                            </form>
+                        }
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+    <div class="container pb-5 flex-grow-1">
+        <main role="main">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - portfolio - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="border-top py-3 bg-white text-muted small mt-auto">
+        <div class="container d-flex justify-content-between">
+            <span>BSIT3 • Database Management and Web Systems Portfolio</span>
+            <span>Supabase Schema: <code>portfolio</code></span>
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

@@ -1,0 +1,64 @@
+﻿@model Project
+@{
+    ViewData["Title"] = Model.ProjectTitle;
+    var videoId = System.Text.RegularExpressions.Regex.Match(
+        Model.VideoUrl ?? "",
+        @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})").Groups[1].Value;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary">&larr; Back to Showcase</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body p-4">
+        <span class="badge text-bg-primary mb-2">@Model.CourseCode — @Model.CourseTitle</span>
+        <h1 class="h2 fw-bold">@Model.ProjectTitle</h1>
+        <p class="text-muted small">Created: @Model.CreatedAt.ToString("yyyy-MM-dd")</p>
+        <p class="lead fs-6">@Model.Summary</p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.RepoUrl))
+        {
+            <p class="mb-0">
+                <strong>Repository:</strong>
+                <a href="@Model.RepoUrl" target="_blank" rel="noopener noreferrer">@Model.RepoUrl</a>
+            </p>
+        }
+    </div>
+</div>
+
+@if (videoId != "")
+{
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white fw-bold">Video Demo</div>
+        <div class="card-body">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
+        </div>
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-bold">Project Images (@Model.Images.Count)</div>
+    <div class="card-body">
+        @if (Model.Images.Count == 0)
+        {
+            <p class="text-muted mb-0">No images attached to this project.</p>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var img in Model.Images)
+                {
+                    <div class="col-md-4">
+                        <div class="card h-100 border">
+                            <img src="@img.ImageUrl" class="card-img-top" style="height:180px; object-fit:cover;" alt="@(img.Caption ?? Model.ProjectTitle)" />
+                            <div class="card-body py-2">
+                                <p class="card-text small mb-0">@(img.Caption ?? "Project screenshot")</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

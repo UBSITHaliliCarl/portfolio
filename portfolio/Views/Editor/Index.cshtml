@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Editor Dashboard";
+    var courses = ViewBag.Courses as List<Course> ?? new List<Course>();
+    var projects = ViewBag.Projects as List<Project> ?? new List<Project>();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 fw-bold mb-0">Portfolio Editor</h1>
+        <p class="text-muted mb-0">Manage courses, projects, and project images</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="CreateCourse" class="btn btn-primary">+ Add Course</a>
+        <a asp-action="CreateProject" class="btn btn-success">+ Add Project</a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-white fw-bold">Courses (@courses.Count)</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Term</th>
+                    <th class="text-end">Units</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in courses)
+                {
+                    <tr>
+                        <td class="fw-semibold">@c.CourseCode</td>
+                        <td>@c.CourseTitle</td>
+                        <td>@c.TermTaken</td>
+                        <td class="text-end">@c.Units.ToString("0.0")</td>
+                        <td class="text-end">
+                            <a asp-action="EditCourse" asp-route-id="@c.CourseId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="DeleteCourse" asp-route-id="@c.CourseId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white fw-bold">Projects (@projects.Count)</div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Course</th>
+                    <th>Project Title</th>
+                    <th>Created</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in projects)
+                {
+                    <tr>
+                        <td><span class="badge text-bg-secondary">@p.CourseCode</span></td>
+                        <td class="fw-semibold">@p.ProjectTitle</td>
+                        <td>@p.CreatedAt.ToString("yyyy-MM-dd")</td>
+                        <td class="text-end">
+                            <a asp-action="ManageImages" asp-route-projectId="@p.ProjectId" class="btn btn-sm btn-outline-dark">Images</a>
+                            <a asp-action="EditProject" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="DeleteProject" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

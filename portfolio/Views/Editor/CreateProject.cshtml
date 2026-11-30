@@ -1,0 +1,55 @@
+﻿@model Project
+@{
+    ViewData["Title"] = "Add Project";
+    var courseOptions = ViewBag.CourseOptions as List<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<h1 class="h3 fw-bold mb-3">Add Project</h1>
+<form asp-action="CreateProject" method="post" class="card card-body shadow-sm" style="max-width:44rem">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="CourseId" class="form-label"></label>
+        <select asp-for="CourseId" asp-items="courseOptions" class="form-select">
+            <option value="">-- Select a Course --</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProjectTitle" class="form-label"></label>
+        <input asp-for="ProjectTitle" class="form-control" />
+        <span asp-validation-for="ProjectTitle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Summary" class="form-label"></label>
+        <textarea asp-for="Summary" rows="3" class="form-control"></textarea>
+        <span asp-validation-for="Summary" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RepoUrl" class="form-label"></label>
+        <input asp-for="RepoUrl" class="form-control" placeholder="https://github.com/..." />
+        <span asp-validation-for="RepoUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VideoUrl" class="form-label"></label>
+        <input asp-for="VideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageUrlsText" class="form-label"></label>
+        <textarea asp-for="ImageUrlsText" rows="5" class="form-control" placeholder="https://.../img1.jpg&#10;https://.../img2.jpg"></textarea>
+        <span asp-validation-for="ImageUrlsText" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Save Project &amp; Images</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
