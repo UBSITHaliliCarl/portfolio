@@ -10,7 +10,7 @@
     <a asp-action="Index" class="btn btn-sm btn-outline-secondary">&larr; Back to Showcase</a>
 </div>
 
-<div class="card shadow-sm border-0 mb-4">
+<div class="card shadow-sm border mb-4">
     <div class="card-body p-4">
         <span class="badge text-bg-primary mb-2">@Model.CourseCode — @Model.CourseTitle</span>
         <h1 class="h2 fw-bold">@Model.ProjectTitle</h1>
@@ -29,16 +29,16 @@
 
 @if (videoId != "")
 {
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-header bg-white fw-bold">Video Demo</div>
+    <div class="card shadow-sm border mb-4">
+        <div class="card-header fw-bold">Video Demo</div>
         <div class="card-body">
             <iframe width="560" height="315" src="https://www.youtube.com/embed/@videoId" title="Project demo" allowfullscreen></iframe>
         </div>
     </div>
 }
 
-<div class="card shadow-sm border-0">
-    <div class="card-header bg-white fw-bold">Project Images (@Model.Images.Count)</div>
+<div class="card shadow-sm border">
+    <div class="card-header fw-bold">Project Images (@Model.Images.Count)</div>
     <div class="card-body">
         @if (Model.Images.Count == 0)
         {

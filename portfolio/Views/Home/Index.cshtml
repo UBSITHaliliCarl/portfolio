@@ -6,7 +6,7 @@
     string searchQuery = ViewBag.SearchQuery as string ?? "";
 }
 
-<div class="p-4 mb-4 bg-white rounded-3 shadow-sm border">
+<div class="p-4 mb-4 rounded-3 shadow-sm border">
     <h1 class="h2 fw-bold mb-1">Courses &amp; Projects Showcase</h1>
     <p class="text-muted mb-3">Explore completed coursework, projects, image galleries, and video walkthroughs.</p>
 
@@ -31,7 +31,7 @@
             <input type="text" name="q" value="@searchQuery" class="form-control" placeholder="Search title, summary, or course..." />
         </div>
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-dark">Filter</button>
+            <button type="submit" class="btn btn-primary">Filter</button>
         </div>
     </form>
 </div>
@@ -40,7 +40,7 @@
     @foreach (var p in Model)
     {
         <div class="col-md-6">
-            <div class="card h-100 shadow-sm border-0">
+            <div class="card h-100 shadow-sm border">
                 @if (p.Images.Count > 0)
                 {
                     <img src="@p.Images[0].ImageUrl" class="card-img-top" style="height:210px; object-fit:cover;" alt="@p.ProjectTitle" />
@@ -54,7 +54,7 @@
                     <p class="card-text text-secondary flex-grow-1">@p.Summary</p>
                     <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                         <span class="small text-muted">@p.Images.Count image(s)</span>
-                        <a asp-action="Project" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-dark">View Details</a>
+                        <a asp-action="Project" asp-route-id="@p.ProjectId" class="btn btn-sm btn-outline-secondary">View Details</a>
                     </div>
                 </div>
             </div>

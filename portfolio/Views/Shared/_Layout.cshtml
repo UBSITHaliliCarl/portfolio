@@ -3,7 +3,7 @@
     var isEditor = string.Equals(currentController, "Editor", StringComparison.OrdinalIgnoreCase);
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="bg-light text-dark d-flex flex-column min-vh-100">
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom shadow-sm mb-4">
+        <nav class="navbar navbar-expand-sm navbar-dark border-bottom shadow-sm mb-4">
             <div class="container">
                 <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">Carl's Portfolio</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
@@ -57,7 +57,7 @@
         </main>
     </div>
 
-    <footer class="border-top py-3 bg-white text-muted small mt-auto">
+    <footer class="border-top py-3 small mt-auto">
         <div class="container d-flex justify-content-between">
             <span>BSIT3 • Database Management and Web Systems Portfolio</span>
             <span>Supabase Schema: <code>portfolio</code></span>

@@ -4,7 +4,7 @@
     var code = ViewBag.StatusCode as int?;
 }
 
-<div class="card shadow-sm border-0 mx-auto mt-4" style="max-width:38rem">
+<div class="card shadow-sm border mx-auto mt-4" style="max-width:38rem">
     <div class="card-body p-4 text-center">
         <h1 class="h3 fw-bold text-danger mb-2">
             @(code.HasValue ? $"Error {code.Value}" : "Unexpected Error")
@@ -16,6 +16,6 @@
         {
             <p class="small text-muted">Request ID: <code>@Model.RequestId</code></p>
         }
-        <a asp-controller="Home" asp-action="Index" class="btn btn-dark">Return to Showcase</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Return to Showcase</a>
     </div>
 </div>
