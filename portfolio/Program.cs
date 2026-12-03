@@ -4,10 +4,8 @@ using portfolio.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Cookie authentication for Editor routes
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -16,7 +14,6 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
     });
 
-// Read connection string from User Secrets only
 var connectionString = builder.Configuration.GetConnectionString("Portfolio");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
@@ -26,16 +23,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
 var dataSource = NpgsqlDataSource.Create(connectionString);
 builder.Services.AddSingleton(dataSource);
 
-// Register one repository per table
 builder.Services.AddScoped<CourseRepository>();
 builder.Services.AddScoped<ProjectRepository>();
 builder.Services.AddScoped<ProjectImageRepository>();
 
 var app = builder.Build();
 
-app.UseExceptionHandler("/Home/Error");
 if (!app.Environment.IsDevelopment())
 {
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 

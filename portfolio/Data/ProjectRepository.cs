@@ -1,4 +1,5 @@
 ﻿using Npgsql;
+using NpgsqlTypes;
 using portfolio.Models;
 
 namespace portfolio.Data;
@@ -60,9 +61,20 @@ public class ProjectRepository
 
         var projects = new List<Project>();
         await using var cmd = _dataSource.CreateCommand(sql);
-        cmd.Parameters.AddWithValue("course_id", (object?)courseId ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("search", (object?)search?.Trim() ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("pattern", $"%{search?.Trim() ?? ""}%");
+
+        var trimmedSearch = search?.Trim();
+        cmd.Parameters.Add(new NpgsqlParameter("course_id", NpgsqlDbType.Bigint)
+        {
+            Value = (object?)courseId ?? DBNull.Value
+        });
+        cmd.Parameters.Add(new NpgsqlParameter("search", NpgsqlDbType.Text)
+        {
+            Value = (object?)trimmedSearch ?? DBNull.Value
+        });
+        cmd.Parameters.Add(new NpgsqlParameter("pattern", NpgsqlDbType.Text)
+        {
+            Value = $"%{trimmedSearch ?? ""}%"
+        });
 
         await using var reader = await cmd.ExecuteReaderAsync();
         while (await reader.ReadAsync())
