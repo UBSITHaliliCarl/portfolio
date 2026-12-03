@@ -35,7 +35,7 @@
                         <span class="badge @(isEditor ? "text-bg-warning" : "text-bg-info")">
                             @(isEditor ? "Editor" : "Viewer")
                         </span>
-                        <a class="btn btn-sm @(!isEditor ? "btn-light text-dark fw-semibold" : "btn-outline-light")"
+                        <a class="btn btn-sm @(!isEditor ? "btn-dark text-dark fw-semibold" : "btn-outline-light")"
                            asp-controller="Home" asp-action="Index">Viewer Mode</a>
                         <a class="btn btn-sm @(isEditor ? "btn-warning text-dark fw-semibold" : "btn-outline-warning")"
                            asp-controller="Editor" asp-action="Index">Editor Mode</a>
